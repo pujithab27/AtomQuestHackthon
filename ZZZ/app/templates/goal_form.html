@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h1 class="h4 mb-3">{{ "Edit goal" if goal else "Add new goal" }}</h1>
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Thrust Area</label>
+                <select class="form-select" name="thrust_area" {% if is_shared and not is_primary %}disabled{% endif %}>
+                    {% for area in thrust_areas %}
+                        <option value="{{ area }}" {% if goal and goal.thrust_area == area %}selected{% endif %}>
+                            {{ area }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Goal Title</label>
+                <input class="form-control" type="text" name="title" value="{{ goal.title if goal else '' }}" {% if is_shared and not is_primary %}readonly{% endif %}>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="3" {% if is_shared and not is_primary %}readonly{% endif %}>{{ goal.description if goal else '' }}</textarea>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Unit of Measurement</label>
+                    <select class="form-select" name="uom_type" id="uomType" {% if is_shared and not is_primary %}disabled{% endif %}>
+                        {% for value, label in uom_types %}
+                            <option value="{{ value }}" {% if goal and goal.uom_type == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Direction</label>
+                    <select class="form-select" name="uom_direction" id="uomDirection" {% if is_shared and not is_primary %}disabled{% endif %}>
+                        <option value="">--</option>
+                        {% for value, label in uom_directions %}
+                            <option value="{{ value }}" {% if goal and goal.uom_direction == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3 mt-3">
+                <label class="form-label">Target</label>
+                <input class="form-control" type="text" name="target_value" value="{{ goal.target_value if goal else '' }}" {% if is_shared and not is_primary %}readonly{% endif %}>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Weightage (%)</label>
+                <input class="form-control" type="number" name="weightage" min="10" value="{{ goal.weightage if goal else '' }}" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Save goal</button>
+            {% if goal %}
+                <a class="btn btn-outline-secondary" href="{{ url_for('goals') }}">Cancel</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}

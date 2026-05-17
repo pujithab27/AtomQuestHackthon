@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-hero mb-4">
+    <h1 class="h4 mb-1">Pending Approvals</h1>
+    <p class="text-muted mb-0">Review submitted goal sheets and align targets.</p>
+</div>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Cycle</th>
+                <th>Submitted</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sheet in sheets %}
+                <tr>
+                    <td>{{ sheet.employee.name }}</td>
+                    <td>{{ sheet.cycle_year }}</td>
+                    <td>{{ sheet.submitted_at.strftime("%Y-%m-%d") if sheet.submitted_at else "-" }}</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary" href="{{ url_for('manager_approval_detail', sheet_id=sheet.id) }}">
+                            Review
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">No pending approvals.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

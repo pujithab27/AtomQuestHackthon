@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-hero mb-4">
+    <h1 class="h4 mb-2">Employee Directory</h1>
+    <p class="text-muted mb-0">Role visibility, reporting lines, and goal sheet status for the current cycle.</p>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Manager</th>
+                <th>Goals</th>
+                <th>Sheet Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in directory %}
+                <tr>
+                    <td>{{ entry.user.name }}</td>
+                    <td>{{ entry.user.email }}</td>
+                    <td>{{ entry.user.role|capitalize }}</td>
+                    <td>{{ entry.manager_name }}</td>
+                    <td>{{ entry.goal_count }}</td>
+                    <td>{{ entry.sheet_status|capitalize }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">No users found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

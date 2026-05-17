@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-hero mb-4">
+    <h1 class="h4 mb-1">Review goals for {{ sheet.employee.name }}</h1>
+    <p class="text-muted mb-0">Status: {{ sheet.status|capitalize }}</p>
+</div>
+
+<form method="post">
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Goal</th>
+                    <th>Target</th>
+                    <th>Weightage (%)</th>
+                    <th>Shared</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for goal in goals %}
+                    <tr>
+                        <td>
+                            <strong>{{ goal.title }}</strong>
+                            <div class="text-muted small">{{ goal.description }}</div>
+                        </td>
+                        <td>
+                            <input class="form-control" type="text" name="target_{{ goal.id }}"
+                                   value="{{ goal.target_value }}" {% if goal.is_shared and not goal.is_primary %}readonly{% endif %}>
+                        </td>
+                        <td>
+                            <input class="form-control" type="number" name="weightage_{{ goal.id }}" value="{{ goal.weightage }}" min="10">
+                        </td>
+                        <td>
+                            {% if goal.is_shared %}
+                                {% if goal.is_primary %}
+                                    Primary
+                                {% else %}
+                                    Linked
+                                {% endif %}
+                            {% else %}
+                                --
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-success" type="submit" name="action" value="approve">Approve</button>
+        <button class="btn btn-outline-danger" type="submit" name="action" value="return">Return for rework</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('manager_approvals') }}">Back</a>
+    </div>
+</form>
+{% endblock %}

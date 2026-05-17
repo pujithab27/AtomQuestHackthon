@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+goal_portal.db
+instance/
+*.sqlite3

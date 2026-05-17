@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-hero mb-4">
+    <h1 class="h4 mb-1">Create Shared Goal</h1>
+    <p class="text-muted mb-0">Assign a department KPI to multiple employees.</p>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Thrust Area</label>
+                    <select class="form-select" name="thrust_area" required>
+                        {% for area in thrust_areas %}
+                            <option value="{{ area }}">{{ area }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Primary Owner</label>
+                    <select class="form-select" name="primary_owner_id" required>
+                        {% for employee in employees %}
+                            <option value="{{ employee.id }}">{{ employee.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3 mt-3">
+                <label class="form-label">Goal Title</label>
+                <input class="form-control" name="title" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="2" required></textarea>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Unit of Measurement</label>
+                    <select class="form-select" name="uom_type" required>
+                        {% for value, label in uom_types %}
+                            <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Direction</label>
+                    <select class="form-select" name="uom_direction">
+                        <option value="">--</option>
+                        {% for value, label in uom_directions %}
+                            <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="row g-3 mt-1">
+                <div class="col-md-6">
+                    <label class="form-label">Target</label>
+                    <input class="form-control" name="target_value" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Weightage (%)</label>
+                    <input class="form-control" type="number" name="weightage" min="10" required>
+                </div>
+            </div>
+            <div class="mb-3 mt-3">
+                <label class="form-label">Recipients</label>
+                <select class="form-select" name="recipient_ids" multiple size="4">
+                    {% for employee in employees %}
+                        <option value="{{ employee.id }}">{{ employee.name }}</option>
+                    {% endfor %}
+                </select>
+                <div class="form-text">Recipients can adjust weightage on their sheet.</div>
+            </div>
+            <button class="btn btn-primary" type="submit">Create shared goal</button>
+        </form>
+    </div>
+</div>
+
+<h2 class="h5">Existing Shared Goals</h2>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Goal</th>
+                <th>Primary Owner</th>
+                <th>Target</th>
+                <th>Thrust Area</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for goal in shared_goal_groups %}
+                <tr>
+                    <td>{{ goal.title }}</td>
+                    <td>{{ goal.sheet.employee.name }}</td>
+                    <td>{{ goal.target_value }}</td>
+                    <td>{{ goal.thrust_area }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">No shared goals created yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

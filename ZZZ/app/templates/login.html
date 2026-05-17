@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4 align-items-center">
+    <div class="col-lg-6">
+        <div class="page-hero">
+            <h1 class="h3 mb-3">AtomQuest Goal & Performance Portal</h1>
+            <p class="text-muted mb-4">
+                A structured system for goal creation, approvals, and quarterly achievement tracking,
+                built for the AtomQuest Hackathon.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <div class="badge text-bg-primary">Role-based workflows</div>
+                <div class="badge text-bg-secondary">Audit-ready updates</div>
+                <div class="badge text-bg-info text-dark">Shared KPIs</div>
+            </div>
+            <div class="mt-4 small text-muted">
+                Goal Setting (May) · Q1 (July) · Q2 (Oct) · Q3 (Jan) · Q4 (Mar/Apr)
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Sign in</h2>
+                <p class="text-muted mb-4">Use a seeded demo account to explore each role.</p>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" type="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input class="form-control" type="password" name="password" required>
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">Login</button>
+                </form>
+                <div class="mt-4 small text-muted">
+                    <div>Admin: admin@example.com / admin123</div>
+                    <div>Manager: manager@example.com / manager123</div>
+                    <div>Manager 2: manager2@example.com / manager123</div>
+                    <div>Employee: employee@example.com / employee123</div>
+                    <div>More employees: employee2-5@example.com / employee123</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

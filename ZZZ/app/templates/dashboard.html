@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-hero mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+            <h1 class="h3 mb-2">Welcome to the AtomQuest Goal Portal</h1>
+            <p class="text-muted mb-0">Active window: {{ active_window or "Closed" }}</p>
+        </div>
+        <div class="text-muted small">
+            Goal Setting (May) · Q1 (July) · Q2 (Oct) · Q3 (Jan) · Q4 (Mar/Apr)
+        </div>
+    </div>
+</div>
+
+{% if role == "employee" %}
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">My Goal Sheet</h2>
+                    <p class="text-muted">Create, review, and submit goals during the May window.</p>
+                    <a class="btn btn-primary" href="{{ url_for('goals') }}">Open goals</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Quarterly Check-ins</h2>
+                    <p class="text-muted">Log achievements and progress during each quarterly window.</p>
+                    <a class="btn btn-outline-primary" href="{{ url_for('employee_checkins') }}">Go to check-ins</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% elif role == "manager" %}
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Goal Approvals</h2>
+                    <p class="text-muted">Review submissions and align targets or weightage.</p>
+                    <a class="btn btn-primary" href="{{ url_for('manager_approvals') }}">View approvals</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Quarterly Check-ins</h2>
+                    <p class="text-muted">Capture structured feedback for each team member.</p>
+                    <a class="btn btn-outline-primary" href="{{ url_for('manager_checkins') }}">Open check-ins</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Shared Goals</h2>
+                    <p class="text-muted">Push department KPIs and align weightage across teams.</p>
+                    <a class="btn btn-outline-primary" href="{{ url_for('shared_goals') }}">Create shared goals</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Completion Dashboard</h2>
+                    <p class="text-muted">Track check-in completion by quarter.</p>
+                    <a class="btn btn-primary" href="{{ url_for('admin_completion') }}">View completion</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Employee Directory</h2>
+                    <p class="text-muted">View roles, reporting lines, and goal status.</p>
+                    <a class="btn btn-outline-primary" href="{{ url_for('admin_employees') }}">Open directory</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Audit Logs</h2>
+                    <p class="text-muted">Review changes after goal lock.</p>
+                    <a class="btn btn-outline-primary" href="{{ url_for('admin_audit') }}">Audit trail</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Exports & Unlocks</h2>
+                    <p class="text-muted">Unlock sheets and export achievement data.</p>
+                    <a class="btn btn-outline-primary me-2" href="{{ url_for('admin_unlock') }}">Manage sheets</a>
+                    <a class="btn btn-outline-secondary" href="{{ url_for('admin_report') }}">Download report</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="h5">Shared Goals</h2>
+                    <p class="text-muted">Assign shared KPIs across teams.</p>
+                    <a class="btn btn-outline-primary" href="{{ url_for('shared_goals') }}">Create shared goals</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

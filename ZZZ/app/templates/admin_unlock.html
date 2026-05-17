@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-hero mb-4">
+    <h1 class="h4 mb-1">Manage Locked Goal Sheets</h1>
+    <p class="text-muted mb-0">Unlock approved sheets when edits are required.</p>
+</div>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Status</th>
+                <th>Approved</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sheet in sheets %}
+                <tr>
+                    <td>{{ sheet.employee.name }}</td>
+                    <td>{{ sheet.status|capitalize }}</td>
+                    <td>{{ sheet.approved_at.strftime("%Y-%m-%d") if sheet.approved_at else "-" }}</td>
+                    <td>
+                        <form method="post">
+                            <input type="hidden" name="sheet_id" value="{{ sheet.id }}">
+                            {% if sheet.status == "approved" %}
+                                <button class="btn btn-sm btn-outline-primary" name="action" value="unlock">Unlock</button>
+                            {% else %}
+                                <button class="btn btn-sm btn-outline-secondary" name="action" value="lock">Lock</button>
+                            {% endif %}
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">No locked sheets.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

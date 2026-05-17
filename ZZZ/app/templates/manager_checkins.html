@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-hero mb-4">
+    <h1 class="h4 mb-1">Manager Check-ins</h1>
+    <p class="text-muted mb-1">Active quarter: {{ active_quarter or "Closed" }}</p>
+    {% if not can_submit %}
+        <p class="text-danger small mb-0">Check-ins are closed outside the scheduled windows.</p>
+    {% endif %}
+</div>
+
+{% for entry in team_data %}
+    {% set employee = entry.employee %}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h6">{{ employee.name }}</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <thead>
+                        <tr>
+                            <th>Goal</th>
+                            <th>Target</th>
+                            <th>Actual</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for goal in entry.goals %}
+                            {% set progress = progress_map.get((goal.id, active_quarter)) %}
+                            <tr>
+                                <td>{{ goal.title }}</td>
+                                <td>{{ goal.target_value }}</td>
+                                <td>{{ progress.actual_achievement if progress else "--" }}</td>
+                                <td>{{ progress.status if progress else "--" }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-muted">No goals submitted.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <form method="post">
+                <input type="hidden" name="employee_id" value="{{ employee.id }}">
+                <div class="mb-2">
+                    <label class="form-label">Check-in Comment</label>
+                    {% set existing = checkin_map.get((employee.id, active_quarter)) %}
+                    <textarea class="form-control" name="comment" rows="2" {% if existing or not can_submit %}readonly{% endif %}>{{ existing.comment if existing else "" }}</textarea>
+                </div>
+                {% if can_submit and not existing %}
+                    <button class="btn btn-primary" type="submit">Save comment</button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+{% endfor %}
+{% endblock %}

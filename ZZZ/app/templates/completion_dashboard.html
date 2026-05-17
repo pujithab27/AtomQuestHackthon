@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-hero mb-4">
+    <h1 class="h4 mb-1">Completion Dashboard</h1>
+    <p class="text-muted mb-0">Real-time view of quarterly check-in completion.</p>
+</div>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Quarter</th>
+                <th>Employee Update</th>
+                <th>Manager Check-in</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in completion_data %}
+                <tr>
+                    <td>{{ entry.employee.name }}</td>
+                    <td>{{ entry.quarter }}</td>
+                    <td>
+                        {% if entry.employee_done %}
+                            <span class="badge bg-success">Complete</span>
+                        {% else %}
+                            <span class="badge bg-warning">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if entry.manager_done %}
+                            <span class="badge bg-success">Complete</span>
+                        {% else %}
+                            <span class="badge bg-warning">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">No data available.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

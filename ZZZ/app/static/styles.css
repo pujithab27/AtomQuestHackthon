@@ -1,0 +1,95 @@
+:root {
+    --brand-primary: #1d4ed8;
+    --brand-dark: #1e3a8a;
+    --brand-light: #eef2ff;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    background: var(--surface-muted);
+    color: var(--text-primary);
+}
+
+.navbar {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.brand-mark {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    height: 32px;
+    width: 32px;
+}
+
+.page-hero {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.table {
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    font-weight: 600;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.btn-outline-primary {
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.footer {
+    border-top: 1px solid #e2e8f0;
+    background: var(--surface);
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+pre {
+    white-space: pre-wrap;
+    font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
